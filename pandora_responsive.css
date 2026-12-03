@@ -1,0 +1,140 @@
+/* pandora_responsive.css - 반응형 웹 전용 CSS */
+
+html {
+  font-size: 100%;
+  box-sizing: border-box;
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  font-family: 'NanumSquare', sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+h1 { font-size: 2rem; margin: 1rem 0; }
+h2 { font-size: 1.75rem; margin: 0.875rem 0; }
+h3 { font-size: 1.5rem; margin: 0.75rem 0; }
+
+/* 이미지 반응형 처리 */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 탭 메뉴 */
+.tab_first_menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Swiper 슬라이드 */
+.swiper-container {
+  width: 100%;
+  height: auto;
+}
+
+.swiper-slide {
+  width: 80vw;
+  height: auto;
+}
+
+/* 미디어 쿼리 - 폰트 사이즈 조정 */
+@media (min-width: 600px) {
+  html { font-size: 10px; } /* 18px */
+}
+@media (min-width: 768px) {
+  html { font-size: 12px; } /* 20px */
+}
+@media (min-width: 1024px) {
+  html { font-size: 14px; } /* 22px */
+}
+@media (min-width: 1200px) {
+  html { font-size: 16px; } /* 24px */
+}
+   /* iphone 678 */
+            @media screen and (max-width: 375px){
+                  html { font-size: 10px; } /* 기본폰트 */
+            }
+            
+            /* iphone 5 & se */
+            @media screen and (max-width: 320px){
+                  html { font-size: 8px; } /* 기본폰트 */
+            }
+
+            
+/* pandora_responsive.css 파일 맨 아래에 추가 */
+@media (max-width: 768px) {
+  /* 팝업 전체를 감싸는 윈도우 내부 패딩 줄이기 */
+  .acc-detail-popup .acc-detail-popup__window {
+    padding: 1rem;
+  }
+
+  /* 기본 팝업(모달) 폭을 뷰포트 90%로 조정, 중앙 정렬 */
+  .acc-detail-popup .acc-detail-popup__body,
+  .button-popup .acc-detail-popup__body {
+    width: 90vw !important;
+    max-width: 90vw !important;
+    margin: 0 auto !important;
+    padding: 1rem !important; /* 내부 여백도 좀 줄여줍니다 */
+  }
+}
+
+
+/* pandora_responsive.css */
+@media (max-width: 768px) {
+
+.tabwrap_top .tab_first_menu {
+  display: flex;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+    margin-top: 0px;
+    margin-bottom: 0px;
+  vertical-align: middle;
+}
+  /* 1. eventbox를 수직 스택으로 변경 */
+  .royal-medal-event .eventbox {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;           /* vw 대신 auto 또는 100% 사용 */
+    padding: 1.5rem;       /* 패딩 조정 */
+  }
+  /* dt/dd 너비를 흐름에 맞게 조정 */
+  .royal-medal-event .eventbox dt{
+    width: 100%;           /* 고정 px 제거 */
+    margin-left: 0;        /* dd의 자동 마진 해제 */
+  }
+
+  .royal-medal-event .eventbox dd {
+    width: 100%;           /* 고정 px 제거 */
+    margin-left: 0;        /* dd의 자동 마진 해제 */
+    margin: 1.5rem 0 0 0;
+    text-align: center;
+  }
+  /* 2. all_event-step도 수직 스택으로 */
+  .all_event-step {
+    display: flex;
+    flex-direction: column;
+    width: 100%;           /* vw 대신 auto 또는 100% */
+    margin: 2rem auto;     /* 위아래 여유 */
+  }
+  /* 각 단계 박스 폭과 마진 재설정 */
+  .event-first-step {
+    width: 100%;           /* 한 줄에 하나씩 */
+    margin: 1rem 0 !important; /* 좌우 마진 제거, 상하 마진만 */
+  }
+}
